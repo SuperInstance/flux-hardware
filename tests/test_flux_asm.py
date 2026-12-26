@@ -6,14 +6,9 @@
 explicitly.
 """
 
-import os
-import sys
-
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "asm"))
-
-from flux_asm import OPCODES, assemble, disassemble, parse_operand  # noqa: E402
+from flux_asm import OPCODES, assemble, disassemble, parse_operand
 
 
 # -- operand parsing -----------------------------------------------------
