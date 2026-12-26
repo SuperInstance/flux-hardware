@@ -67,6 +67,14 @@ def assemble(source: str) -> bytes:
             raise SyntaxError(f"Line {line_num}: unknown opcode '{mnemonic}'")
         opcode, operand_count = OPCODES[mnemonic]
         operands = tokens[1:] if len(tokens) > 1 else []
+        if len(operands) != operand_count:
+            # Emitting a different number of operands than the opcode declares
+            # would desynchronise the address calculation from the emitted
+            # bytecode, so it is rejected instead of silently accepted.
+            raise SyntaxError(
+                f"Line {line_num}: '{mnemonic}' expects {operand_count} "
+                f"operands, got {len(operands)}"
+            )
         # Size = 1 (opcode) + operand_count
         size = 1 + operand_count
         parsed.append((line_num, opcode, operands, operand_count))
